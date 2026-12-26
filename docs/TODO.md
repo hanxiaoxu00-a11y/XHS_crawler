@@ -13,11 +13,13 @@
 
 Phase 0A 包括通用规范、Codex 和本地交接。Phase 0B 按需适配其他平台及实测跨模型恢复。0.6 和 0.8 的跨模型实测归 0B。Phase 1 另行确认。
 
+0A 点名调用验收范围为新 Codex CLI 会话。原桌面对话未加载新增角色，详见 PROJECT_STATUS.md。
+
 ## 0.1 通用团队架构
 
 - [x] 确定混合管理模式
 - [x] 主对话默认担任项目经理 PM
-- [ ] 支持用户直接调用专业 Agent
+- [x] 支持用户直接调用专业 Agent
 - [x] 支持 PM 统一调度专业 Agent
 - [x] 明确 Agent 之间的职责和协作关系
 - [x] 明确 Agent 的权限和工作边界
@@ -112,9 +114,9 @@ Phase 0A 包括通用规范、Codex 和本地交接。Phase 0B 按需适配其�
 - [x] 配置 Skills
 - [x] 配置 AGENTS.md 读取规则
 - [x] 验证 Agent 识别
-- [ ] 验证 Skill 调用（已模拟，待显式点名）
-- [ ] 验证 PM 调度
-- [ ] 验证用户直接调用专业 Agent
+- [x] 验证 Skill 调用
+- [x] 验证 PM 调度
+- [x] 验证用户直接调用专业 Agent
 
 ### Phase 0B · Claude
 
@@ -137,10 +139,10 @@ Phase 0A 包括通用规范、Codex 和本地交接。Phase 0B 按需适配其�
 ## 0.8 多 Agent 团队验收
 
 - [x] PM 可以统一调度专业 Agent
-- [ ] 用户可以直接调用 Researcher
-- [ ] 用户可以直接调用 Developer
-- [ ] 用户可以直接调用 Tester
-- [ ] 用户可以直接调用 Reviewer
+- [x] 用户可以直接调用 Researcher
+- [x] 用户可以直接调用 Developer
+- [x] 用户可以直接调用 Tester
+- [x] 用户可以直接调用 Reviewer
 - [x] 可以通过 Skill 调用测试流程
 - [x] 可以通过 Skill 调用 Bug 排查流程
 - [x] 可以通过 Skill 调用代码审查流程

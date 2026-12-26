@@ -1,12 +1,12 @@
 # 项目状态与 Phase 0A 验收
 
-2026-12-27 · 配置交付，运行验收部分通过。当前停在 0A，未进入 Phase 1。无业务代码和已知业务 Bug。
+2026-12-27 · 新 CLI 会话运行验收通过，旧会话仍不可用。当前停在 0A，未进入 Phase 1。无业务代码和已知业务 Bug。
 
 ## 已完成与决策
 
-原文基线 abfdce8，通用团队 00ceeec。本批新增 .codex/agents、.agents/skills、adapters/codex，更新 TODO、本文件和根工作日志。主对话兼 PM，四个专业岗位引用通用定义。Windows 采用可移植副本，变更时按适配说明同步。PRD 保持原样。
+原文基线 abfdce8，通用团队 00ceeec。a0d2386 新增 .codex/agents、.agents/skills、adapters/codex，更新 TODO、本文件和根工作日志。主对话兼 PM，四个专业岗位引用通用定义。Windows 采用可移植副本，变更时按适配说明同步。PRD 保持原样。
 
-## 验收记录
+## 首轮验收记录
 
 | TODO | 场景与预期 | 实际与证据 |
 |---|---|---|
@@ -17,6 +17,19 @@
 | 0.8 | 三流程模拟 | 子任务显式读取发布版 Skill。无代码时报告未执行，补图覆盖场景仅提出逐图判重假设，审查识别模拟 Cookie 日志泄露。未实测用户快捷调用 |
 | 0.7–0.8 | 原生角色点名 | 配置前启动的当前会话调用 xhs_researcher 返回 unknown agent_type。其余原生调用、新会话用户直调未验证 |
 
+## 0A 补验 · 2026-12-27
+
+基线 a0d2386。原桌面对话逐个点名四个角色均报 unknown agent_type。在同一项目用 codex exec --ephemeral --sandbox read-only --json 启动新会话，按用户请求以角色名指定原生类型。首次上下文加载失败后，新会话报告采用独立上下文重试成功。捕获四组 spawn_agent 和 wait 完成事件，最终 turn.completed，退出码 0。以下为临时子线程 ID 前缀。
+
+| 原生类型 | 线程前缀 | 显式技能与实测返回 |
+|---|---|---|
+| xhs_researcher | 01a2b3e3-dd02 | 正确说明技术调研、来源核验、可行性及风险评估职责 |
+| xhs_developer | 01a2b3e4-0382 | $investigate-bug 对比两次环境，保留旧会话未刷新配置假设，根因未证实 |
+| xhs_tester | 01a2b3e4-2921 | $run-tests 报告无业务代码，零用例未执行，符合预期 |
+| xhs_reviewer | 01a2b3e4-4c71 | $code-review 对模拟 Cookie 明文日志提出阻止合入及脱敏验证建议 |
+
+技能源与发布副本比对一致，子任务结束后工作区仍干净。0.7、0.8 点名验收覆盖新 CLI 自然语言指定角色和技能，由 Codex 执行调度。未验证桌面新窗口的交互入口。旧对话遇到相同错误时使用加载项目配置的新会话。未测试真实采集。
+
 ## 下一步
 
-仅补验 0A。在加载新配置的项目会话逐个点名 xhs_researcher、xhs_developer、xhs_tester、xhs_reviewer，只读返回岗位职责，核对实际角色与输出，再核验三个 $技能名的显式调用。未通过前保留待办。其他客户端和跨模型实测属 0B。Phase 1 需另行确认。
+Phase 0A 停止于验收交付。其他客户端及跨模型恢复归 0B。未经用户确认不进入 Phase 1。
