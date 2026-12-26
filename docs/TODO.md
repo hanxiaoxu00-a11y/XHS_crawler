@@ -3,13 +3,15 @@
 **项目名称：** XHS Crawler  
 **项目路径：** `D:\code\mycode\github\xhs-crawler\`  
 **数据目录：** `D:\code\mycode\github\xhs-crawler\data\`  
-**文档版本：** v2.0
+**文档版本：** v2.1
 
 ---
 
 # Phase 0：跨模型 AI Agent 团队建设
 
 目标：建立一套不依赖特定模型、可以在 Codex、Claude、DeepSeek 等 AI 编程工具之间迁移的 Agent 团队。
+
+Phase 0A 包括通用规范、Codex 和本地交接。Phase 0B 按需适配其他平台及实测跨模型恢复。0.6 和 0.8 的跨模型实测归 0B。Phase 1 另行确认。
 
 ## 0.1 通用团队架构
 
@@ -114,7 +116,7 @@
 - [ ] 验证 PM 调度
 - [ ] 验证用户直接调用专业 Agent
 
-### Claude
+### Phase 0B · Claude
 
 - [ ] 研究 Claude Code 的 Agent 配置方式
 - [ ] 研究 Claude Skills 配置方式
@@ -123,7 +125,7 @@
 - [ ] 验证读取通用工作流程
 - [ ] 验证项目状态交接
 
-### 其他模型
+### Phase 0B · 其他模型
 
 - [ ] 制定新 AI 工具接入规范
 - [ ] 研究 DeepSeek 所使用的编程客户端及工具能力
@@ -206,15 +208,15 @@
 
 - [ ] 检查项目根目录
 - [ ] 检查现有 Git 仓库
-- [ ] 如无 Git 仓库则执行 git init
+- [ ] 复核 Phase 0A 仓库及历史，缺失时报告
 - [ ] 创建基础项目结构
 - [ ] 创建 requirements.txt
 - [ ] 创建 README.md
 - [ ] 创建 LICENSE（许可证方案确认后）
-- [ ] 创建 .gitignore
-- [ ] 创建 docs/PRD.md（已有则保留）
-- [ ] 创建 docs/TODO.md
-- [ ] 创建 ai_work_log.md
+- [ ] 复核 .gitignore
+- [ ] 核对 docs/PRD.md
+- [ ] 核对 docs/TODO.md
+- [ ] 复核 ai_work_log.md
 - [ ] 创建必要的配置文件
 
 ## 2.2 Python 环境
@@ -233,7 +235,7 @@
 - [ ] 确认 AI 团队通用配置纳入 Git
 - [ ] 确认 PRD、TODO、PROJECT_STATUS 纳入 Git
 - [ ] 确认 ai_work_log.md 纳入 Git
-- [ ] 完成初始 Git Commit
+- [ ] 完成 Python 工程初始化提交
 
 ---
 

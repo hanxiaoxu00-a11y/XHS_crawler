@@ -34,9 +34,9 @@ D:\code\mycode\github\xhs-crawler\data\
 
 ## 三、首次接手必须读取的文件
 
-按以下顺序读取：
+本清单仅在授权内使用。已初始化后按 PROJECT_STATUS.md 恢复，不重复初始化。按以下顺序读取：
 
-1. BOOTSTRAP.md
+1. docs/BOOTSTRAP.md
 2. docs/PRD.md
 3. docs/TODO.md
 4. docs/AI_TEAM.md
@@ -161,7 +161,7 @@ skills/
 
 1. 更新 ai_work_log.md。
 2. 更新 docs/PROJECT_STATUS.md。
-3. 更新 docs/TODO.md 中 Phase 0 的完成情况。
+3. 更新 docs/TODO.md 中 Phase 0A 的实际完成情况。
 4. 创建 Git Commit。
 5. 向用户报告实际完成情况。
 6. 等待用户确认是否进入 Phase 1。
