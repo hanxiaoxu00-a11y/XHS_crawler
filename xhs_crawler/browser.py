@@ -3,9 +3,95 @@ import re
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
+from playwright.sync_api import Error
+
 
 class AccessStopped(Exception):
     """遇到访问限制时停止批次。"""
+
+
+class LoginRequired(AccessStopped):
+    """仅登录页或明确的登录弹窗触发前台切换。"""
+
+
+def _login_visible(page):
+    current = urlsplit(page.url)
+    if current.scheme != "https" or current.hostname != "www.xiaohongshu.com":
+        raise AccessStopped("非目标站点")
+    if "captcha" in current.path or "/verify" in current.path:
+        raise AccessStopped("需要安全验证")
+    return (current.path.startswith("/login")
+            or page.locator(".login-container:visible, .login-modal:visible").first.is_visible())
+
+
+class BrowserSession:
+    """同一时刻只有一个 Chrome 实例使用项目专用目录。"""
+
+    def __init__(self, pw, profile, *, headed=False):
+        self.chromium = pw.chromium
+        self.profile = profile
+        self.headed = headed
+        self.context = None
+
+    def _launch(self, visible):
+        self.close()
+        self.context = self.chromium.launch_persistent_context(
+            self.profile, channel="chrome", headless=not visible)
+
+    def close(self):
+        if self.context is not None:
+            context, self.context = self.context, None
+            context.close()
+
+    def __enter__(self):
+        self._launch(self.headed)
+        return self
+
+    def __exit__(self, *args):
+        self.close()
+
+    @property
+    def request(self):
+        return self.context.request
+
+    def _read(self, address, key):
+        page = self.context.new_page()
+        try:
+            return read_note(page, address, key, interactive=self.headed)
+        finally:
+            if not page.is_closed():
+                page.close()
+
+    def read(self, address, key):
+        try:
+            return self._read(address, key)
+        except LoginRequired:
+            if self.headed:
+                raise
+        try:
+            self._login(address)
+        except Error as exc:
+            raise AccessStopped("登录窗口已关闭或无法恢复浏览器") from exc
+        # 只尝试恢复一次，避免登录未持久化时反复弹窗。
+        return self._read(address, key)
+
+    def _login(self, address):
+        print("需要登录，正在打开专用 Chrome。请在 5 分钟内扫码。", flush=True)
+        self._launch(True)
+        page = self.context.pages[0] if self.context.pages else self.context.new_page()
+        response = page.goto(address, wait_until="domcontentloaded", timeout=45000)
+        if response and response.status >= 400:
+            raise AccessStopped("登录页面不可用")
+        for _ in range(300):
+            page.wait_for_timeout(1000)
+            if not _login_visible(page) and page.locator(
+                'a[href*="/user/profile/"]:visible'
+            ).filter(has_text=re.compile(r"^\s*我\s*$")).first.is_visible():
+                break
+        else:
+            raise AccessStopped("等待登录超时")
+        self._launch(False)
+        print("已返回后台，继续当前笔记。", flush=True)
 
 
 def share_link(url):
@@ -83,7 +169,7 @@ READ_NOTE = """id => {
 }"""
 
 
-def read_note(page, address, note_id):
+def read_note(page, address, note_id, *, interactive=False):
     # 播放器可能只暴露临时 blob。仅记录当前详情页实际加载的整段 MP4 候选。
     mp4 = set()
 
@@ -106,11 +192,9 @@ def read_note(page, address, note_id):
     for _ in range(300):
         page.wait_for_timeout(1000)
         current = urlsplit(page.url)
-        if current.scheme != "https" or current.hostname != "www.xiaohongshu.com":
-            raise AccessStopped("非目标站点")
-        if "captcha" in current.path or "/verify" in current.path:
-            raise AccessStopped("需要安全验证")
-        if current.path.startswith("/login") or page.locator(".login-container, .login-modal").first.is_visible():
+        if _login_visible(page):
+            if not interactive:
+                raise LoginRequired("请检查登录状态")
             if not prompted:
                 print("请在独立 Chrome 窗口扫码登录", flush=True)
                 prompted = True

@@ -110,3 +110,7 @@
 - 输入检查发现第 41 行重复，未发现无效行。按授权仅采集前 3 个唯一 ID，原始链接和数据不进入 Git。
 - 正文回读、媒体摘要核验、14 张图片解码、1080p 和 720p 两个视频本地播放及中段和 96% 位置跳转通过。未逐帧或全程检查。
 - 批次 report_20261228_031224_9190d151323b.md 和 SQLite 统计一致，0 项待补采。13 项正式模块测试和 9 项原型回归通过，含模拟多作者、媒体失败、异常暂停。
+
+## 2026-12-28T03:15:12 · feat: run Chrome in the background and show login only when needed
+
+前次 f1cf10e。同步 TODO 和项目状态。更新 main_link.py、poc/browser_note.py、xhs_crawler/browser.py 和 links.py，共用专用 Chrome 会话，登录时显示窗口，成功后返回后台重试当前笔记一次。README 补充用法。tests/test_browser_session.py 和 test_links.py 覆盖切换、关闭、超时及限制处理。20 项模块、9 项原型回归通过。后台实测 2 篇正文和媒体地址，未重新下载或注销账号；真实扫码切换待自然失效时验证。

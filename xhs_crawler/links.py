@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import Error
 
 from . import database as db
-from .browser import AccessStopped, share_link, read_note
+from .browser import AccessStopped, share_link
 from .files import store, safe_name, validate, target
 
 
@@ -136,19 +136,15 @@ def archive(conn, run, root, note, request, images, videos, log):
 
 def collect(ctx, conn, run, root, links, images, videos, log):
     for key, address in links.items():
-        page = ctx.new_page()
+        log.info("%s 开始解析", key)
         try:
-            log.info("%s 开始解析", key)
-            try:
-                note = read_note(page, address, key)
-                db.identifier(note["author_id"])
-            except AccessStopped:
-                db.unavailable(conn, run, key, "access")
-                raise
-            except (Error, ValueError, KeyError, TypeError, AttributeError) as exc:
-                log.error("%s 未能解析 %s", key, type(exc).__name__)
-                db.unavailable(conn, run, key, "network" if isinstance(exc, Error) else "parse")
-                continue
-            archive(conn, run, root, note, ctx.request, images, videos, log)
-        finally:
-            page.close()
+            note = ctx.read(address, key)
+            db.identifier(note["author_id"])
+        except AccessStopped:
+            db.unavailable(conn, run, key, "access")
+            raise
+        except (Error, ValueError, KeyError, TypeError, AttributeError) as exc:
+            log.error("%s 未能解析 %s", key, type(exc).__name__)
+            db.unavailable(conn, run, key, "network" if isinstance(exc, Error) else "parse")
+            continue
+        archive(conn, run, root, note, ctx.request, images, videos, log)

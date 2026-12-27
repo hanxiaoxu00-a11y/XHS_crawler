@@ -35,7 +35,7 @@ class LinkTests(unittest.TestCase):
     def batch(self, notes, images=True, videos=False):
         ctx = Mock()
         ctx.request.get.return_value.status = 500
-        with patch("xhs_crawler.links.read_note", side_effect=notes):
+        with patch.object(ctx, "read", side_effect=notes):
             collect(ctx, self.conn, self.run_id, self.paths.archive,
                     {str(i): "example" for i in range(len(notes))}, images, videos, Mock())
         return summary(self.conn, self.run_id)
