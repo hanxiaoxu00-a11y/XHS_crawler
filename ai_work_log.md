@@ -14,3 +14,13 @@
 ## 2026-12-27T03:47:28 · docs: record Phase 0A native agent and skill acceptance
 
 前次 a0d2386。补验原生调用，更新 docs/PROJECT_STATUS.md、docs/TODO.md 和本日志。旧会话四项均报未知类型。新临时只读 CLI 采用独立上下文重试后四个原生岗位和三个显式技能均返回预期结果，详见状态表。技能目录比对无差异。业务用例未执行，旧会话原因未定，未进入 Phase 1。提交 ID 按本条同名标题查询。
+
+## 2026-12-27T17:58:23 · docs: review Weibo Crawler configuration and incremental collection
+
+前次 970534d。核对公开资料，更新 TECH_RESEARCH、TODO、PROJECT_STATUS 和本日志。仅文档与源码核查，未运行第三方代码。
+
+- 阅读 Weibo Crawler README：已核对配置与媒体章节
+- 研究账号配置方式：ID 列表或文件
+- 研究历史作品获取方式：按日期和起始页扫描
+- 研究全量与增量采集：滚动窗口或按账号保存日期
+- 研究图片和视频下载：图片视频分开选择
