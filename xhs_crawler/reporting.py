@@ -63,6 +63,11 @@ def summary(db, run):
             errors.append((row["note_id"], row["kind"], row["slot"], row["error_message"]))
     partial = sum("PARTIAL" in s or ("SUCCESS" in s and bool(s & failed)) for s in states.values())
     pending = sum(bool(s & failed) for s in states.values())
+    unavailable = db.execute("SELECT note_id,reason FROM link_errors WHERE run_id=?", (run,)).fetchall()
+    errors.extend((r["note_id"], "body", 0, r["reason"]) for r in unavailable)
+    pending += len(unavailable)
+    counts["body", "FAILED"] += len(unavailable)
+    notes = (notes[0] + len(unavailable), notes[1], notes[2])
     return dict(info=info, notes=tuple(notes), counts=counts, errors=errors,
                 partial=partial, pending=pending)
 

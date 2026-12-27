@@ -4,14 +4,14 @@ import argparse
 import json
 import re
 import sys
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlsplit
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from curl_cffi import requests
-
-
-class AccessStopped(Exception):
-    """访问限制，调用者应暂停批次。"""
+from urllib.parse import urlsplit
+from xhs_crawler.browser import AccessStopped, parse, share_link, media_url
 
 
 def extract_page(html, note_id):
@@ -29,16 +29,6 @@ def extract_page(html, note_id):
         if isinstance(note, dict) and note.get("noteId") == note_id:
             return note
     raise ValueError("缺少笔记或 ID 不匹配")
-
-
-def share_link(url):
-    text = re.sub(r"\\([.:/])", r"\1", url).strip().rstrip("\\")
-    match = re.search(
-        r"https://www\.xiaohongshu\.com/(?:explore|discovery/item)/([a-zA-Z0-9]+)"
-        r"/?(?:\?[^#\s\\]*)?(?=#|\s|$)", text)
-    if not match:
-        raise ValueError("仅支持 www.xiaohongshu.com 的标准 HTTPS 笔记链接")
-    return match[0], match[1]
 
 
 def fetch(url, *, cookie_file=None):
@@ -62,61 +52,6 @@ def fetch(url, *, cookie_file=None):
                     raise ValueError("页面过大")
                 data.extend(chunk)
     return extract_page(data.decode("utf-8"), note_id)
-
-
-def media_url(value):
-    if not isinstance(value, str):
-        return None
-    parts = urlsplit(value)
-    if not parts.hostname or parts.username is not None:
-        return None
-    if value.startswith("https://"):
-        return value
-    # 部分页面只给出 HTTP 地址。仅将平台 CDN 转为 HTTPS 候选，仍需另验文件。
-    if parts.scheme == "http" and parts.hostname.endswith(".xhscdn.com") and not parts.port:
-        return parts._replace(scheme="https").geturl()
-    return None
-
-
-def parse(note):
-    user = note["user"]
-    nickname = user.get("nickname") or user.get("nickName")
-    for value in (note["noteId"], user["userId"], nickname):
-        if not isinstance(value, str) or not value.strip():
-            raise ValueError("缺少笔记或作者标识")
-    if not all(isinstance(note[k], str) for k in ("title", "desc")):
-        raise ValueError("标题或正文格式不正确")
-    stamp = note["time"]
-    if type(stamp) is not int or not 10**12 <= stamp < 10**13:
-        raise ValueError("需要毫秒级发布时间")
-    published = datetime.fromtimestamp(stamp / 1000, timezone(timedelta(hours=8)))
-    if note["type"] not in ("normal", "video"):
-        raise ValueError("未知笔记类型")
-    images = [media_url(item.get("urlDefault")) or media_url(item.get("urlPre"))
-              or next((media_url(i.get("url")) for i in item.get("infoList") or []
-                       if media_url(i.get("url"))), None)
-              for item in note.get("imageList") or []]
-    video = note["type"] == "video"
-    streams = ((note.get("video") or {}).get("media") or {}).get("stream") or {}
-    videos = []
-    if video:
-        for variants in streams.values():
-            for item in variants:
-                for link in [item.get("masterUrl"), *(item.get("backupUrls") or [])]:
-                    if candidate := media_url(link):
-                        videos.append({"url": candidate, "height": item.get("height"),
-                                       "bitrate": item.get("videoBitrate")})
-    videos.sort(key=lambda v: (int(v["height"] or 0), int(v["bitrate"] or 0)), reverse=True)
-    return {
-        "id": note["noteId"], "title": note["title"], "body": note["desc"],
-        "author_id": user["userId"], "author": nickname,
-        "published": published.isoformat(), "type": note["type"],
-        "images": [] if video else images, "covers": images if video else [],
-        "videos": videos,
-        "warnings": (["正文为空，需核对"] if not note["desc"].strip() else [])
-        + (["视频地址缺失"] if video and not videos else [])
-        + (["图片地址不完整"] if not video and (not images or None in images) else []),
-    }
 
 
 def main():

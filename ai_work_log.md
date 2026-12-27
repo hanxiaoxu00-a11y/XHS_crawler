@@ -103,3 +103,10 @@
 ## 2026-12-28T03:10:35 · docs: verify pagination and pinned notes against shared IDs
 
 前次 5577ef1。同步 TODO 和项目状态。docs/research/TECH_RESEARCH.md 增补跨页和置顶核验。主页 367 条去重至 365，覆盖 61 个已知 ID，含 2 条置顶，已到可见末页。
+
+## 2026-12-28T03:13:06 · feat: collect a bounded batch of shared links and report verified downloads
+
+前次 660d6fd。同步 TODO 和项目状态。新增 main_link.py、xhs_crawler/browser.py、links.py 和 tests/test_links.py；复用 poc 单篇逻辑，补充数据库失败留存、报告及 README。
+- 输入检查发现第 41 行重复，未发现无效行。按授权仅采集前 3 个唯一 ID，原始链接和数据不进入 Git。
+- 正文回读、媒体摘要核验、14 张图片解码、1080p 和 720p 两个视频本地播放及中段和 96% 位置跳转通过。未逐帧或全程检查。
+- 批次 report_20261228_031224_9190d151323b.md 和 SQLite 统计一致，0 项待补采。13 项正式模块测试和 9 项原型回归通过，含模拟多作者、媒体失败、异常暂停。

@@ -45,6 +45,9 @@ def connect(paths=Paths()):
             run_id TEXT REFERENCES runs, note_id TEXT REFERENCES notes,
             is_new INTEGER NOT NULL, existing_body INTEGER NOT NULL DEFAULT 0,
             PRIMARY KEY(run_id,note_id));
+        CREATE TABLE IF NOT EXISTS link_errors(
+            run_id TEXT REFERENCES runs, note_id TEXT NOT NULL, reason TEXT NOT NULL,
+            PRIMARY KEY(run_id,note_id));
         CREATE TABLE IF NOT EXISTS task_records(
             seq INTEGER PRIMARY KEY, run_id TEXT NOT NULL, note_id TEXT NOT NULL,
             kind TEXT NOT NULL CHECK(kind IN ('body','image','video')),
@@ -105,6 +108,12 @@ def discover(db, run, note, *, existing_body=False):
 ERRORS = {"network": "请求失败", "parse": "解析失败", "access": "访问受限",
           "missing": "文件缺失", "invalid": "文件校验失败", "write": "写入失败",
           "database": "数据库异常", "other": "其他异常"}
+
+
+def unavailable(db, run, note_id, error):
+    """解析前失败时没有作者信息，单独留存，避免伪造作者。"""
+    with db:
+        db.execute("INSERT INTO link_errors VALUES(?,?,?)", (run, identifier(note_id), ERRORS[error]))
 
 
 def record(db, run, note_id, kind, status, *, slot=0, error=None, retries=0,
