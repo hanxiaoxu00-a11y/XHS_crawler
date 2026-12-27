@@ -87,3 +87,7 @@
 ## 2026-12-27T18:34:57 · docs: verify Claude Code handover with sanitized summary
 
 前次 497dc71。同步 TODO 和项目状态。新增 adapters/claude/README.md。Claude Code 2.1.352 安全模式单轮、工具禁用，claude-sonnet-5-5 正确复述 0A、0B 进度、空正文待核及 Phase 4 未授权。仅测脱敏摘要恢复。
+
+## 2026-12-27T18:38:00 · docs: record browser session and sample quality checks
+
+前次 11471de。同步 TODO 和项目状态。更新 docs/research/TECH_RESEARCH.md。实测第 6 条页面及字段同为空，视频最高 720p，第 3 条有压缩图。登录上下文与同站内存 Cookie 复测身份一致。24 条主页含置顶，待跨页。
