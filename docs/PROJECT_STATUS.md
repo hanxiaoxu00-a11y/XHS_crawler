@@ -32,4 +32,4 @@
 
 ## 当前阶段
 
-Phase 1 公开调研已完成微博部分，下一步核对小红书参考项目。 详见 [调研报告](research/TECH_RESEARCH.md)。未登录或运行采集。
+Phase 1 已完成 1.1 参考研究，登录与接口能力尚未实测。 详见 [调研报告](research/TECH_RESEARCH.md)。未登录或运行采集。
