@@ -43,6 +43,11 @@ class NoteTests(unittest.TestCase):
         self.assertEqual(result["images"], ["https://example.org/1", None, "https://example.org/3"])
         self.assertTrue(result["warnings"])
 
+    def test_cdn(self):
+        self.note["imageList"] = [{"urlDefault": "http://a.xhscdn.com/photo?q=1"},
+                                  {"urlDefault": "http://a.xhscdn.com.example.org/photo"}]
+        self.assertEqual(parse(self.note)["images"], ["https://a.xhscdn.com/photo?q=1", None])
+
     def test_video(self):
         self.note.update(type="video")
         self.assertTrue(parse(self.note)["warnings"])

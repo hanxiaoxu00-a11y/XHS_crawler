@@ -41,3 +41,9 @@ Phase 1 原型验证中。Python 3.13.5，运行 python -B -m unittest discover 
 单条分享链接匿名实测返回 HTTP 302 至 /login，已停止，15 项仍待验证。
 
 Phase 1 使用 .venv 和 poc/requirements.txt。curl_cffi 匿名首条仍跳转登录页，未继续。可选 --cookie-file 仅用模拟值测试。未读取真实 Cookie，15 项真实验证仍待完成。
+
+### Chrome 真实样本验证
+
+Phase 1 使用 .venv 下 python poc/browser_note.py，粘贴单条分享链接。独立 Chrome 配置位于 data/browser_profile，已确认 Git 忽略。复用该目录，无需导出 Cookie。当前为验证程序，仅输出统计。
+
+22 条均匹配笔记 ID，18 条图文、4 条视频。标题、作者 ID、昵称、发布时间均解析成功。21 条非空正文，第 6 条两次为空，尚未核对原文。媒体仅提取候选地址，未验证下载或原图。第 2 条出现登录提示后恢复读取，未独立确认登录身份。未进入 Phase 2。

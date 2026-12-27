@@ -31,13 +31,18 @@ def extract_page(html, note_id):
     raise ValueError("缺少笔记或 ID 不匹配")
 
 
-def fetch(url, *, cookie_file=None):
+def share_link(url):
     text = re.sub(r"\\([.:/])", r"\1", url).strip().rstrip("\\")
     match = re.search(
         r"https://www\.xiaohongshu\.com/(?:explore|discovery/item)/([a-zA-Z0-9]+)"
         r"/?(?:\?[^#\s\\]*)?(?=#|\s|$)", text)
     if not match:
         raise ValueError("仅支持 www.xiaohongshu.com 的标准 HTTPS 笔记链接")
+    return match[0], match[1]
+
+
+def fetch(url, *, cookie_file=None):
+    address, note_id = share_link(url)
     headers = {"Accept": "text/html", "Referer": "https://www.xiaohongshu.com/"}
     if cookie_file is not None:
         cookie = cookie_file.read_text(encoding="utf-8-sig").strip()
@@ -45,7 +50,7 @@ def fetch(url, *, cookie_file=None):
             raise ValueError("Cookie 格式错误")
         headers["Cookie"] = cookie
     with requests.Session() as client:
-        with client.stream("GET", match[0], headers=headers, timeout=15,
+        with client.stream("GET", address, headers=headers, timeout=15,
                            allow_redirects=False) as response:
             if response.status_code != 200:
                 login = urlsplit(response.headers.get("location", "")).path == "/login"
@@ -56,12 +61,20 @@ def fetch(url, *, cookie_file=None):
                 if len(data) + len(chunk) > 8_000_000:
                     raise ValueError("页面过大")
                 data.extend(chunk)
-    return extract_page(data.decode("utf-8"), match[1])
+    return extract_page(data.decode("utf-8"), note_id)
 
 
 def media_url(value):
-    if isinstance(value, str) and value.startswith("https://") and urlsplit(value).hostname:
+    if not isinstance(value, str):
+        return None
+    parts = urlsplit(value)
+    if not parts.hostname or parts.username is not None:
+        return None
+    if value.startswith("https://"):
         return value
+    # 部分页面只给出 HTTP 地址。仅将平台 CDN 转为 HTTPS 候选，仍需另验文件。
+    if parts.scheme == "http" and parts.hostname.endswith(".xhscdn.com") and not parts.port:
+        return parts._replace(scheme="https").geturl()
     return None
 
 

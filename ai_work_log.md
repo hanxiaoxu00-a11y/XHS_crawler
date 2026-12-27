@@ -64,3 +64,11 @@
 - pip 直连失败后从官方 PyPI 取包并核对 SHA256。Python 3.10 项目虚拟环境安装 curl_cffi 0.17.1，选用兼容的 pycparser 2.23，pip check 通过。新增 poc/requirements.txt。
 - 修改 poc/note.py，支持分享文本、可选本地 Cookie 文件、第二种页面结构、图片候选及视频排序。修改 poc/test_note.py，7 项离线测试通过。
 - 实测第一条匿名请求返回 HTTP 302 至 /login，停止其余 21 条。未取得正文或媒体，不记录链接和凭据。
+
+## 2026-12-27T18:27:02 · feat: verify shared notes through isolated Chrome
+
+前次 d06468d。更新 TODO 和项目状态，不记录链接、账号或 Cookie。
+- 项目 .venv 安装 Playwright 1.66.1、greenlet 3.2.4，PyPI 校验及 pip check 通过，更新 poc/requirements.txt。
+- 新增 poc/browser_note.py，复用本机 Chrome。改进 poc/note.py 的共享链接解析与平台 CDN 候选处理。poc/test_note.py 等 8 项离线回归通过。
+- 逐条实测 22 个 ID。标题、作者 ID 和昵称、发布时间 22 条，正文 21 条非空，第 6 条为空待核。解析 18 条图文和 4 条视频。首条播放器元数据高度 720。仅验证媒体候选，未保存文件，未验证最高画质。
+- 独立窗口提示登录后恢复，未读取账号或导出凭据。未验证账号身份、Cookie 登录与历史分页。
