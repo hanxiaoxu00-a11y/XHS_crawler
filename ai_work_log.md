@@ -79,3 +79,7 @@
 - 两篇正文已保存并回读。图文 4 张 WebP 均返回 HTTP 200，Chrome 本地解码通过。
 - poc/note.py 修正视频地址校验后仍返回原始 HTTP 链接的问题，poc/test_note.py 新增回归，9 项通过。
 - MP4 返回 HTTP 200，974429 字节，1280×720，约 5.65 秒，本地静音播放至结束，另验跳转中段和尾段。临时下载流程未纳入产品入口。样本、分享参数、登录数据均不提交。
+
+## 2026-12-27T18:31:35 · docs: simplify project milestones and acceptance tasks
+
+前次 88d568f。按用户要求精简 docs/TODO.md，从 394 项合并为 34 项，删除大小号等指定测试样本，保留多账号验收。将空正文核对和视频画质列为待验，同步 docs/PROJECT_STATUS.md。已核对 11 个阶段、文档链接及勾选状态。PRD 和代码未改，未运行采集。
