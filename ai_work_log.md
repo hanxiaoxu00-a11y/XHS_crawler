@@ -99,3 +99,7 @@
 ## 2026-12-28T03:09:30 · feat: persist task history and validate archive files and reports
 
 前次 8f56d75。同步 TODO 和项目状态。xhs_crawler/database.py 实现 SQLite 事务、去重、来源、进度和分任务历史。files.py 实现原子发布、格式与摘要检查、文件状态核对。reporting.py 增加日志脱敏和分批报告。tests/test_infrastructure.py 的 9 项隔离测试通过，涵盖重开、回滚、防覆盖、故障和计数。
+
+## 2026-12-28T03:10:35 · docs: verify pagination and pinned notes against shared IDs
+
+前次 5577ef1。同步 TODO 和项目状态。docs/research/TECH_RESEARCH.md 增补跨页和置顶核验。主页 367 条去重至 365，覆盖 61 个已知 ID，含 2 条置顶，已到可见末页。

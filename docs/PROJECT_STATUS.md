@@ -59,3 +59,5 @@ Phase 1 已核对空正文、媒体质量、登录复用和单页置顶。无水
 Phase 2 已完成。Windows 下可运行 python -m xhs_crawler --check，无需访问采集数据。
 
 Phase 3 共用基础设施通过隔离测试。用户已追加 Phase 4，实测限 3 篇。
+
+Phase 1 的公开主页跨页对照已完成，1 至 3 均验收。用户同意 Phase 4 实测 3 篇。
