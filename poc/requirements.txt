@@ -1,2 +1,1 @@
-curl_cffi==0.17.1
-playwright==1.66.1
+-r ../requirements.txt

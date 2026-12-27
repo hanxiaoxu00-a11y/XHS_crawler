@@ -91,3 +91,7 @@
 ## 2026-12-27T18:38:00 · docs: record browser session and sample quality checks
 
 前次 11471de。同步 TODO 和项目状态。更新 docs/research/TECH_RESEARCH.md。实测第 6 条页面及字段同为空，视频最高 720p，第 3 条有压缩图。登录上下文与同站内存 Cookie 复测身份一致。24 条主页含置顶，待跨页。
+
+## 2026-12-27T18:39:00 · chore: initialize shared Python package and check Windows startup
+
+前次 7ae7d73。同步 TODO 和项目状态。新增 xhs_crawler 包、共用路径配置、离线检查、README 与根依赖清单，原型引用同一份依赖。隔离环境从本地已校验的 wheel 安装，Python 3.10 指定 pycparser 2.23，pip check 和启动通过。补充 .gitignore，13 个常见敏感路径样例命中，未发现已跟踪的忽略文件。

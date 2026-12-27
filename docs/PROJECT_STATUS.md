@@ -55,3 +55,5 @@ TODO v2.2 按交付结果合并任务。当前仍在 Phase 1，历史进度以�
 Phase 0B · Claude Code 脱敏交接通过。当前任务已授权 Phase 1 至 3，止于基础设施。
 
 Phase 1 已核对空正文、媒体质量、登录复用和单页置顶。无水印原图无法保证。跨页待第二个公开主页。
+
+Phase 2 已完成。Windows 下可运行 python -m xhs_crawler --check，无需访问采集数据。
