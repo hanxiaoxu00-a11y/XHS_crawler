@@ -24,3 +24,19 @@
 [微博项目目录](https://github.com/dataabc/weibo-crawler/tree/110cdba65f7e8085f181d88b43cb917bcd388a87) 与 README 未见明确代码许可证。按 [GitHub 说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)，不默认允许复制、改编和分发。
 
 [XHS 项目 LICENSE](https://github.com/JoeanAmier/XHS-Downloader/blob/798efad312117471105b017c96b8010f3bc0ddc7/LICENSE) 为 GPLv3。按第 4–6 条，分发受覆盖代码需保留声明和许可证，分发修改版还需注明修改及日期、按 GPLv3 授权受覆盖的整部作品，分发二进制时按规定提供对应源码。README 另有再授权、专利和宣传声明，与许可条款的关系需在复用前澄清。建议两项目均只参考行为，独立实现。第三方依赖和内容权利另核。
+
+## 1.2 接口和登录限制
+
+上述 README 称 Cookie 可选，但未配置时视频可能只有低清。其功能清单列有浏览器读取 Cookie，详细说明却标为失效，不能将自动读取作为前提。视频画质说明不代表账号主页免登录。遇登录失效、验证码或访问限制时暂停。
+
+[账号模块](https://github.com/JoeanAmier/XHS-Downloader/blob/798efad312117471105b017c96b8010f3bc0ddc7/source/application/user_posted.py) 有请求方法，但该版本 run 方法仅为占位。README 的批量方案依赖用户脚本提取链接。现有证据不能证明只给账号 ID 就能自动翻完历史，也不能推断平台完全不支持。TODO 1.2 其余 15 项均未实测。
+
+## 1.3 初步技术结论
+
+| 判断 | 范围与风险 |
+|---|---|
+| 有实现参考 | 链接输入、标题正文分离、作者和时间字段、按序处理媒体。真实字段完整性待验。 |
+| 有条件 | 视频质量、图片原始程度受实际可访问资源影响。禁止以请求成功替代质量校验。 |
+| 目前无法承诺 | 全部历史作品、每张无水印原图及所有视频最高画质。暂无足够依据判定某项绝对不可实现。 |
+
+建议先用获授权的长文、多图和视频样本核对正文换行、媒体数量顺序及质量。链接 MVP 按笔记 ID 去重，正文先保存，媒体逐个记状态，单项失败只补缺失项。账号入口单独用已知作品清单核对跨页、置顶、重复、末页及中断恢复。无法确认末页时报告扫描不完整。以上均为建议，未变更 PRD，实测后再更新本报告。
