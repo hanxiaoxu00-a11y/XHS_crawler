@@ -95,3 +95,7 @@
 ## 2026-12-27T18:39:00 · chore: initialize shared Python package and check Windows startup
 
 前次 7ae7d73。同步 TODO 和项目状态。新增 xhs_crawler 包、共用路径配置、离线检查、README 与根依赖清单，原型引用同一份依赖。隔离环境从本地已校验的 wheel 安装，Python 3.10 指定 pycparser 2.23，pip check 和启动通过。补充 .gitignore，13 个常见敏感路径样例命中，未发现已跟踪的忽略文件。
+
+## 2026-12-28T03:09:30 · feat: persist task history and validate archive files and reports
+
+前次 8f56d75。同步 TODO 和项目状态。xhs_crawler/database.py 实现 SQLite 事务、去重、来源、进度和分任务历史。files.py 实现原子发布、格式与摘要检查、文件状态核对。reporting.py 增加日志脱敏和分批报告。tests/test_infrastructure.py 的 9 项隔离测试通过，涵盖重开、回滚、防覆盖、故障和计数。
