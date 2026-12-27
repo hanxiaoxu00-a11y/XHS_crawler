@@ -33,3 +33,7 @@
 ## 当前阶段
 
 Phase 1 公开研究完成，1.1 全部、1.2 限制记录、1.3 初步报告已交付。下一步待授权后验证 1.2 的 15 项。未进入 Phase 2。 详见 [调研报告](research/TECH_RESEARCH.md)。未登录或运行采集。
+
+### 单篇笔记原型
+
+Phase 1 原型验证中。Python 3.13.5，运行 python -B -m unittest discover -s poc -v，6 项模拟测试通过。使用 python poc/note.py --url "标准链接" 或 --json 指定笔记对象文件。输出仅供本地检查，媒体地址可能含临时参数。假设公开页面含 window.__INITIAL_STATE__ 和 noteDetailMap，未实测。下一步验证真实样本，仍有 15 项待验。
