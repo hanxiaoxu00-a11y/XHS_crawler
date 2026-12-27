@@ -51,3 +51,5 @@ Phase 1 使用 .venv 下 python poc/browser_note.py，粘贴单条分享链接�
 Phase 1 两篇实测。2 份 Markdown、4 张 WebP 和 1 个 MP4 已存于本地 data/小红书语料。图片解码、视频播放至末尾均通过。原图、无水印及最高画质未确认。下载为一次性验证，尚未集成到正式入口。
 
 TODO v2.2 按交付结果合并任务。当前仍在 Phase 1，历史进度以实测记录为准，新旧勾选数量不直接比较。
+
+Phase 0B · Claude Code 脱敏交接通过。当前任务已授权 Phase 1 至 3，止于基础设施。

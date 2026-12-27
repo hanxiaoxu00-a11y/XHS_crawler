@@ -83,3 +83,7 @@
 ## 2026-12-27T18:31:35 · docs: simplify project milestones and acceptance tasks
 
 前次 88d568f。按用户要求精简 docs/TODO.md，从 394 项合并为 34 项，删除大小号等指定测试样本，保留多账号验收。将空正文核对和视频画质列为待验，同步 docs/PROJECT_STATUS.md。已核对 11 个阶段、文档链接及勾选状态。PRD 和代码未改，未运行采集。
+
+## 2026-12-27T18:34:57 · docs: verify Claude Code handover with sanitized summary
+
+前次 497dc71。同步 TODO 和项目状态。新增 adapters/claude/README.md。Claude Code 2.1.352 安全模式单轮、工具禁用，claude-sonnet-5-5 正确复述 0A、0B 进度、空正文待核及 Phase 4 未授权。仅测脱敏摘要恢复。

@@ -1,13 +1,13 @@
 # XHS Crawler 开发清单
 
-v2.2 · 当前处于 Phase 1。原型验证通过后，正式功能仍需开发和验收。
+v2.2 · 进度见下方各阶段。原型验证通过后，正式功能仍需开发和验收。
 
 [产品需求与验收标准](PRD.md) · [项目状态](PROJECT_STATUS.md) · [调研报告](research/TECH_RESEARCH.md) · [协作规则](../AGENTS.md) · [工作日志](../ai_work_log.md)
 
 ## Phase 0 · AI 团队
 
 - [x] 0A 建立通用岗位、工作流程和 Git 交接机制，在新 Codex CLI 会话验证调度
-- [ ] 0B 按需适配其他客户端，实测跨模型恢复项目进度
+- [x] 0B 按需适配其他客户端，实测跨模型恢复项目进度
 
 ## Phase 1 · 技术调研
 
