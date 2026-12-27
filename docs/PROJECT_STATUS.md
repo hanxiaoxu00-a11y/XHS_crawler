@@ -47,3 +47,5 @@ Phase 1 使用 .venv 和 poc/requirements.txt。curl_cffi 匿名首条仍跳转�
 Phase 1 使用 .venv 下 python poc/browser_note.py，粘贴单条分享链接。独立 Chrome 配置位于 data/browser_profile，已确认 Git 忽略。复用该目录，无需导出 Cookie。当前为验证程序，仅输出统计。
 
 22 条均匹配笔记 ID，18 条图文、4 条视频。标题、作者 ID、昵称、发布时间均解析成功。21 条非空正文，第 6 条两次为空，尚未核对原文。媒体仅提取候选地址，未验证下载或原图。第 2 条出现登录提示后恢复读取，未独立确认登录身份。未进入 Phase 2。
+
+Phase 1 两篇实测。2 份 Markdown、4 张 WebP 和 1 个 MP4 已存于本地 data/小红书语料。图片解码、视频播放至末尾均通过。原图、无水印及最高画质未确认。下载为一次性验证，尚未集成到正式入口。

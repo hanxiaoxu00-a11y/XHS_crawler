@@ -103,8 +103,8 @@ def parse(note):
         for variants in streams.values():
             for item in variants:
                 for link in [item.get("masterUrl"), *(item.get("backupUrls") or [])]:
-                    if media_url(link):
-                        videos.append({"url": link, "height": item.get("height"),
+                    if candidate := media_url(link):
+                        videos.append({"url": candidate, "height": item.get("height"),
                                        "bitrate": item.get("videoBitrate")})
     videos.sort(key=lambda v: (int(v["height"] or 0), int(v["bitrate"] or 0)), reverse=True)
     return {

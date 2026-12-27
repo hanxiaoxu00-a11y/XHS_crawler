@@ -58,6 +58,11 @@ class NoteTests(unittest.TestCase):
         self.assertEqual(len(result["covers"]), 1)
         self.assertEqual(result["videos"][0]["height"], 720)
 
+    def test_video_cdn(self):
+        self.note.update(type="video", video={"media": {"stream": {"h264": [
+            {"masterUrl": "http://a.xhscdn.com/test.mp4?q=1"}]}}})
+        self.assertEqual(parse(self.note)["videos"][0]["url"], "https://a.xhscdn.com/test.mp4?q=1")
+
     def test_missing_body(self):
         del self.note["desc"]
         with self.assertRaises(KeyError):
