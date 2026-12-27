@@ -57,3 +57,10 @@
 ## 2026-12-27T18:10:12 · test: record anonymous login redirect
 
 前次 4366c9f。匿名请求返回 302，复核目标为同站 /login，未跟随、未登录、未获取笔记。仅更新 TODO、项目状态和本日志，未保存分享参数。
+
+## 2026-12-27T18:19:27 · feat: support shared note links and optional local cookies
+
+前次 4ef01a2。同步 TODO、状态与日志。
+- pip 直连失败后从官方 PyPI 取包并核对 SHA256。Python 3.10 项目虚拟环境安装 curl_cffi 0.17.1，选用兼容的 pycparser 2.23，pip check 通过。新增 poc/requirements.txt。
+- 修改 poc/note.py，支持分享文本、可选本地 Cookie 文件、第二种页面结构、图片候选及视频排序。修改 poc/test_note.py，7 项离线测试通过。
+- 实测第一条匿名请求返回 HTTP 302 至 /login，停止其余 21 条。未取得正文或媒体，不记录链接和凭据。

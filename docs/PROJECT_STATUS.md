@@ -39,3 +39,5 @@ Phase 1 公开研究完成，1.1 全部、1.2 限制记录、1.3 初步报告已
 Phase 1 原型验证中。Python 3.13.5，运行 python -B -m unittest discover -s poc -v，6 项模拟测试通过。使用 python poc/note.py --url "标准链接" 或 --json 指定笔记对象文件。输出仅供本地检查，媒体地址可能含临时参数。假设公开页面含 window.__INITIAL_STATE__ 和 noteDetailMap，未实测。下一步验证真实样本，仍有 15 项待验。
 
 单条分享链接匿名实测返回 HTTP 302 至 /login，已停止，15 项仍待验证。
+
+Phase 1 使用 .venv 和 poc/requirements.txt。curl_cffi 匿名首条仍跳转登录页，未继续。可选 --cookie-file 仅用模拟值测试。未读取真实 Cookie，15 项真实验证仍待完成。

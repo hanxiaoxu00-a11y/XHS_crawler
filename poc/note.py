@@ -6,14 +6,12 @@ import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, build_opener
+from curl_cffi import requests
 
 
-class StopRedirect(HTTPRedirectHandler):
-    def redirect_request(self, *args):
-        return None
+class AccessStopped(Exception):
+    """访问限制，调用者应暂停批次。"""
 
 
 def extract_page(html, note_id):
@@ -22,25 +20,42 @@ def extract_page(html, note_id):
         raise ValueError("页面无笔记数据，请检查访问权限或页面格式")
     # 只处理字符串外的 undefined，不执行网页脚本。
     raw = html[marker.end():].split("</script>", 1)[0]
-    raw = re.sub(r'"(?:[^"\\]++|\\.)*"|\bundefined\b',
+    raw = re.sub(r'"(?:[^"\\]|\\.)*"|\bundefined\b',
                  lambda m: "null" if m[0] == "undefined" else m[0], raw)
     state, _ = json.JSONDecoder().raw_decode(raw)
-    note = state["note"]["noteDetailMap"][note_id]["note"]
-    if note.get("noteId") != note_id:
-        raise ValueError("笔记 ID 不匹配")
-    return note
+    details = (state.get("note") or {}).get("noteDetailMap") or {}
+    nested = ((state.get("noteData") or {}).get("data") or {}).get("noteData")
+    for note in ((details.get(note_id) or {}).get("note"), nested):
+        if isinstance(note, dict) and note.get("noteId") == note_id:
+            return note
+    raise ValueError("缺少笔记或 ID 不匹配")
 
 
-def fetch(url):
-    match = re.fullmatch(
+def fetch(url, *, cookie_file=None):
+    text = re.sub(r"\\([.:/])", r"\1", url).strip().rstrip("\\")
+    match = re.search(
         r"https://www\.xiaohongshu\.com/(?:explore|discovery/item)/([a-zA-Z0-9]+)"
-        r"/?(?:\?[^#\s]*)?(?:#[^\s]*)?", url)
+        r"/?(?:\?[^#\s\\]*)?(?=#|\s|$)", text)
     if not match:
         raise ValueError("仅支持 www.xiaohongshu.com 的标准 HTTPS 笔记链接")
-    with build_opener(StopRedirect()).open(url, timeout=15) as response:
-        data = response.read(8_000_001)
-    if len(data) > 8_000_000:
-        raise ValueError("页面过大")
+    headers = {"Accept": "text/html", "Referer": "https://www.xiaohongshu.com/"}
+    if cookie_file is not None:
+        cookie = cookie_file.read_text(encoding="utf-8-sig").strip()
+        if not cookie.isascii() or not cookie.isprintable() or "=" not in cookie:
+            raise ValueError("Cookie 格式错误")
+        headers["Cookie"] = cookie
+    with requests.Session() as client:
+        with client.stream("GET", match[0], headers=headers, timeout=15,
+                           allow_redirects=False) as response:
+            if response.status_code != 200:
+                login = urlsplit(response.headers.get("location", "")).path == "/login"
+                reason = "跳转登录页" if login else "请求停止"
+                raise AccessStopped(f"HTTP {response.status_code} {reason}")
+            data = bytearray()
+            for chunk in response.iter_content():
+                if len(data) + len(chunk) > 8_000_000:
+                    raise ValueError("页面过大")
+                data.extend(chunk)
     return extract_page(data.decode("utf-8"), match[1])
 
 
@@ -52,7 +67,8 @@ def media_url(value):
 
 def parse(note):
     user = note["user"]
-    for value in (note["noteId"], user["userId"], user["nickname"]):
+    nickname = user.get("nickname") or user.get("nickName")
+    for value in (note["noteId"], user["userId"], nickname):
         if not isinstance(value, str) or not value.strip():
             raise ValueError("缺少笔记或作者标识")
     if not all(isinstance(note[k], str) for k in ("title", "desc")):
@@ -64,6 +80,8 @@ def parse(note):
     if note["type"] not in ("normal", "video"):
         raise ValueError("未知笔记类型")
     images = [media_url(item.get("urlDefault")) or media_url(item.get("urlPre"))
+              or next((media_url(i.get("url")) for i in item.get("infoList") or []
+                       if media_url(i.get("url"))), None)
               for item in note.get("imageList") or []]
     video = note["type"] == "video"
     streams = ((note.get("video") or {}).get("media") or {}).get("stream") or {}
@@ -75,9 +93,10 @@ def parse(note):
                     if media_url(link):
                         videos.append({"url": link, "height": item.get("height"),
                                        "bitrate": item.get("videoBitrate")})
+    videos.sort(key=lambda v: (int(v["height"] or 0), int(v["bitrate"] or 0)), reverse=True)
     return {
         "id": note["noteId"], "title": note["title"], "body": note["desc"],
-        "author_id": user["userId"], "author": user["nickname"],
+        "author_id": user["userId"], "author": nickname,
         "published": published.isoformat(), "type": note["type"],
         "images": [] if video else images, "covers": images if video else [],
         "videos": videos,
@@ -91,14 +110,15 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     source = cli.add_mutually_exclusive_group(required=True)
     source.add_argument("--url")
+    cli.add_argument("--cookie-file", type=Path, help="可选，本地单行 Cookie 文件")
     source.add_argument("--json", type=Path, help="单篇笔记对象")
     args = cli.parse_args()
     try:
-        note = fetch(args.url) if args.url else json.loads(args.json.read_text(encoding="utf-8-sig"))
+        note = fetch(args.url, cookie_file=args.cookie_file) if args.url else json.loads(args.json.read_text(encoding="utf-8-sig"))
         result = parse(note)
-    except HTTPError as exc:
-        cli.exit(1, f"HTTP {exc.code}，已停止请求，请检查访问权限。\n")
-    except (URLError, OSError):
+    except AccessStopped as exc:
+        cli.exit(1, f"{exc}\n")
+    except (requests.exceptions.RequestException, OSError):
         cli.exit(1, "网络或文件读取失败。\n")
     except (ValueError, KeyError, AttributeError, TypeError, RecursionError):
         cli.exit(1, "链接、页面或笔记字段无效，请核对输入及访问权限。\n")
