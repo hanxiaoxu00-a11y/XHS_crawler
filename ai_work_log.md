@@ -124,3 +124,7 @@
 ## 2026-12-28T09:43:12 · docs: explain where to list profile IDs
 
 前次 be9323a。同步 TODO 和项目状态。README 增补主页 ID 提取方法、单账号及多账号写法。示例通过 JSON 和 Account.parse 检查，未读取或修改个人账号内容。
+
+## 2026-12-28T10:10:41 · docs: reconcile implementation and acceptance progress
+
+前次 707e21b。根据已有代码、测试清单和历史验收记录，更新 docs/TODO.md 和 docs/PROJECT_STATUS.md。核对 11 个阶段，已勾选 33 项，待办 8 项。仅修正文档，未重新执行测试或采集。
