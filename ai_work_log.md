@@ -128,3 +128,9 @@
 ## 2026-12-28T10:10:41 · docs: reconcile implementation and acceptance progress
 
 前次 707e21b。根据已有代码、测试清单和历史验收记录，更新 docs/TODO.md 和 docs/PROJECT_STATUS.md。核对 11 个阶段，已勾选 33 项，待办 8 项。仅修正文档，未重新执行测试或采集。
+
+## 2026-12-28T13:35:52 · docs: publish download guide and fix account example
+
+前次 5750da3，已核对 GitHub master 与本地基线一致。为方便首次使用，重写 README.md，列出按链接和按主页下载的操作、登录及漏采检查，鸣谢 dataabc/weibo-crawler 和 JoeanAmier/XHS-Downloader。修复 config/accounts.example.json 中不符合 JSON 格式的注释，改用虚构示例。同步 docs/TODO.md 和 docs/PROJECT_STATUS.md。
+
+离线环境检查通过。两个入口分别识别 2 个示例账号、2 条示例链接，README 的 JSON、相对链接和命令行选项已核对。未读取个人账号配置，未重新采集或执行完整回归。已检查常见敏感字段和本地数据路径，未改写历史，旧提交仍含分享参数。许可证待讨论。
