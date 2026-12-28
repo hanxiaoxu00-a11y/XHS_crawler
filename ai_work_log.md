@@ -120,3 +120,7 @@
 前次 a2c27dd。同步 TODO 和项目状态。补记上次中断的开发。创建空 urls.txt（本地忽略），新增 main_account.py、accounts、archive、runner，调整 main_link、browser、database、files、links、reporting 和 .gitignore。增加主页分页与日期筛选、已完成任务复用、重试与互斥等。原库备份在本地。首次全量中断，后续本地全量运行成功，重扫列表并跳过已完成任务，并非直接跳转到断点页。
 - 本次只读检查 report_20261228_035808_37a3dc378924.md、日志、SQLite 与归档文件。365 篇，可见末页 12 批，365 份正文、2136 张图、116 个视频，均与登记摘要一致。核对范围限于已发现作品和已登记文件，不代表逐一比对平台原件。
 - 新增批次范围和漏采提醒，更新 README、config/accounts.example.json、tests/test_links.py、tests/test_completion.py。正式模块 23 项、原型 9 项测试通过。使用只读数据库重算结论，未改历史报告、未访问平台。
+
+## 2026-12-28T09:43:12 · docs: explain where to list profile IDs
+
+前次 be9323a。同步 TODO 和项目状态。README 增补主页 ID 提取方法、单账号及多账号写法。示例通过 JSON 和 Account.parse 检查，未读取或修改个人账号内容。

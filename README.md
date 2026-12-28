@@ -2,6 +2,23 @@
 
 Windows 11 上的 Python 笔记归档工具。按账号主页或链接采集，正文、图片、视频分别记录结果。验收进度见 [TODO](docs/TODO.md)。
 
+## 账号 ID 填在哪里？
+
+打开项目根目录下的 **`config/accounts.json`**，在 `accounts` 列表里填写每位作者的 `user_id`。如果文件不存在，先复制 [config/accounts.example.json](config/accounts.example.json)，将副本改名为 `accounts.json`。
+
+从作者主页网址中复制 `/user/profile/` 后面、`?` 前面的那串字符。例如主页是 `https://www.xiaohongshu.com/user/profile/abc123?source=share`，就填 `abc123`。不要填昵称或复制问号后的分享参数。
+
+```json
+{
+  "accounts": [
+    {"user_id": "abc123"},
+    {"user_id": "def456"}
+  ]
+}
+```
+
+把示例 ID 换成实际 ID。只采集一个账号就保留一行，最后一行末尾不加逗号。保存后右键运行 `main_account.py`，不用改 Python 代码或填写 `urls.txt`。
+
 ## 直接运行
 
 在 IDE 里选择项目的 `.venv\Scripts\python.exe`，右键运行入口。
@@ -40,7 +57,7 @@ python -m venv .venv
 
 ## 账号采集
 
-首次使用可将 `config/accounts.example.json` 复制为 `config/accounts.json`，填写账号 ID 或主页地址。已有本地配置时请保留。日期按北京时间，起止日均包含，不填则不限制。配置文件不进入 Git。
+在 `config/accounts.json` 中也可以用 `profile_url` 填写主页地址。每个账号可单独设置 `start` 和 `end`，日期按北京时间，起止日均包含，不填则不限制。本地账号配置不进入 Git。
 
 ```powershell
 .\.venv\Scripts\python.exe main_account.py --check-input
