@@ -27,10 +27,11 @@ def _login_visible(page):
 class BrowserSession:
     """同一时刻只有一个 Chrome 实例使用项目专用目录。"""
 
-    def __init__(self, pw, profile, *, headed=False):
+    def __init__(self, pw, profile, *, headed=False, unattended=False):
         self.chromium = pw.chromium
         self.profile = profile
         self.headed = headed
+        self.unattended = unattended
         self.context = None
 
     def _launch(self, visible):
@@ -66,7 +67,7 @@ class BrowserSession:
         try:
             return self._read(address, key)
         except LoginRequired:
-            if self.headed:
+            if self.headed or self.unattended:
                 raise
         try:
             self._login(address)

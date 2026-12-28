@@ -23,6 +23,8 @@ auth.json
 secrets/
 secrets.*
 config/*.yaml
+config/*.json
+!config/*.example.json
 config/*.yml
 config/*.local.*
 *.secret

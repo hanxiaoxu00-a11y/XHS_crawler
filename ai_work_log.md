@@ -114,3 +114,9 @@
 ## 2026-12-28T03:15:12 · feat: run Chrome in the background and show login only when needed
 
 前次 f1cf10e。同步 TODO 和项目状态。更新 main_link.py、poc/browser_note.py、xhs_crawler/browser.py 和 links.py，共用专用 Chrome 会话，登录时显示窗口，成功后返回后台重试当前笔记一次。README 补充用法。tests/test_browser_session.py 和 test_links.py 覆盖切换、关闭、超时及限制处理。20 项模块、9 项原型回归通过。后台实测 2 篇正文和媒体地址，未重新下载或注销账号；真实扫码切换待自然失效时验证。
+
+## 2026-12-28T08:35:12 · feat: complete account collection handoff and report missing notes at run end
+
+前次 a2c27dd。同步 TODO 和项目状态。补记上次中断的开发。创建空 urls.txt（本地忽略），新增 main_account.py、accounts、archive、runner，调整 main_link、browser、database、files、links、reporting 和 .gitignore。增加主页分页与日期筛选、已完成任务复用、重试与互斥等。原库备份在本地。首次全量中断，后续本地全量运行成功，重扫列表并跳过已完成任务，并非直接跳转到断点页。
+- 本次只读检查 report_20261228_035808_37a3dc378924.md、日志、SQLite 与归档文件。365 篇，可见末页 12 批，365 份正文、2136 张图、116 个视频，均与登记摘要一致。核对范围限于已发现作品和已登记文件，不代表逐一比对平台原件。
+- 新增批次范围和漏采提醒，更新 README、config/accounts.example.json、tests/test_links.py、tests/test_completion.py。正式模块 23 项、原型 9 项测试通过。使用只读数据库重算结论，未改历史报告、未访问平台。

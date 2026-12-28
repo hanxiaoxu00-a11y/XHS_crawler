@@ -27,6 +27,15 @@ def connect(paths=Paths()):
         BEGIN;
         CREATE TABLE IF NOT EXISTS accounts(
             id TEXT PRIMARY KEY, nickname TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS author_dirs(
+            account_id TEXT PRIMARY KEY REFERENCES accounts, folder TEXT UNIQUE COLLATE NOCASE NOT NULL);
+        CREATE TABLE IF NOT EXISTS inventory(
+            account_id TEXT REFERENCES accounts, note_id TEXT NOT NULL,
+            published TEXT NOT NULL, PRIMARY KEY(account_id,note_id));
+        CREATE TABLE IF NOT EXISTS scan_results(
+            run_id TEXT NOT NULL, account_id TEXT NOT NULL, pages INTEGER NOT NULL,
+            total INTEGER NOT NULL, selected INTEGER NOT NULL, state TEXT NOT NULL,
+            PRIMARY KEY(run_id,account_id));
         CREATE TABLE IF NOT EXISTS notes(
             id TEXT PRIMARY KEY, author TEXT NOT NULL REFERENCES accounts,
             title TEXT NOT NULL, published TEXT NOT NULL);
@@ -138,3 +147,16 @@ def tasks(db, run=None):
     return db.execute(f"""SELECT * FROM task_records WHERE seq IN (
         SELECT max(seq) FROM task_records {where} GROUP BY note_id,kind,slot)
         ORDER BY note_id,kind,slot""", () if run is None else (run,)).fetchall()
+
+
+def latest(conn, key):
+    rows = conn.execute("""SELECT * FROM task_records WHERE seq IN
+        (SELECT max(seq) FROM task_records WHERE note_id=? GROUP BY kind,slot)""", (key,))
+    return {(r["kind"], r["slot"]): r for r in rows}
+
+
+def skip_existing(conn, run, key):
+    with conn:
+        conn.execute("""INSERT OR IGNORE INTO note_sources
+                     SELECT ?,entry FROM runs WHERE id=?""", (key, run))
+        conn.execute("INSERT OR IGNORE INTO run_notes VALUES(?,?,0,1)", (run, key))

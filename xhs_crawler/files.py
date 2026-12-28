@@ -70,9 +70,9 @@ def validate(path, data, note_id, kind):
         if (sep and head.startswith("# ") and body.strip() and re.search(
                 rf"(?m)^- 笔记\s*ID[：:]\s*{re.escape(note_id)}[ \t]*\r?$", head)):
             return
-    elif kind == "video" and path.name == note_id + ".mp4" and _mp4(data):
+    elif kind == "video" and re.fullmatch(re.escape(note_id) + r"(?:_recovered_[a-f0-9]{8})?\.mp4", path.name) and _mp4(data):
         return
-    elif kind == "image" and re.fullmatch(re.escape(note_id) + r"_\d+", path.stem):
+    elif kind == "image" and re.fullmatch(re.escape(note_id) + r"_\d+(?:_recovered_[a-f0-9]{8})?", path.stem):
         if len(data) >= 24 and (
             (ext in (".jpg", ".jpeg") and data.startswith(b"\xff\xd8\xff") and data.endswith(b"\xff\xd9"))
             or (ext == ".png" and data.startswith(b"\x89PNG\r\n\x1a\n") and data.endswith(b"IEND\xaeB\x60\x82"))

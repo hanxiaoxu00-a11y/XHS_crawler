@@ -37,7 +37,7 @@ class LinkTests(unittest.TestCase):
         ctx.request.get.return_value.status = 500
         with patch.object(ctx, "read", side_effect=notes):
             collect(ctx, self.conn, self.run_id, self.paths.archive,
-                    {str(i): "example" for i in range(len(notes))}, images, videos, Mock())
+                    {str(i): "example" for i in range(len(notes))}, images, videos, Mock(), retries=0)
         return summary(self.conn, self.run_id)
 
     def test_mixed_and_failed_media(self):

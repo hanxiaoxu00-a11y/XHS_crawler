@@ -1,0 +1,6 @@
+{
+  "accounts": [
+    {"user_id": "REPLACE_WITH_USER_ID"},
+    {"profile_url": "https://www.xiaohongshu.com/user/profile/REPLACE_WITH_ANOTHER_ID", "start": "2025-01-01", "end": "2025-12-31"}
+  ]
+}
